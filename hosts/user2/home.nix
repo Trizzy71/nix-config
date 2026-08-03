@@ -12,6 +12,11 @@
 
   home.username = "user2";
   home.homeDirectory = "/home/user2";
-  home.stateVersion = "25.11";
+  home.stateVersion = "26.05";
+
+  # home-manager runs as a NixOS module here, so `home-manager switch` does not
+  # apply — the whole system rebuilds as one unit.
+  programs.zsh.shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/.config/nix-config#user2";
+
   programs.home-manager.enable = true;
 }
