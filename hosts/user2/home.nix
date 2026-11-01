@@ -8,7 +8,6 @@
     ../../modules/desktop-apps.nix
     ../../modules/daily-tools.nix
     ../../modules/communication.nix
-    ../../modules/repo-symlinks.nix
   ];
 
   home.username = "user2";
@@ -17,7 +16,7 @@
 
   # home-manager runs as a NixOS module here, so `home-manager switch` does not
   # apply — the whole system rebuilds as one unit.
-  programs.zsh.shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/.config/nix-config#user2";
+  programs.zsh.shellAliases.nrs = "sudo nixos-rebuild switch --flake ~/repos/nix-config#user2";
 
   programs.home-manager.enable = true;
 }
