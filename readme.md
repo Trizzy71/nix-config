@@ -61,9 +61,9 @@ nix-config
 │   │   ├── desktop-apps.nix             # KDE apps, libreoffice, obs, system-wide
 │   │   ├── flatpak.nix                  # flatpak + flathub remote
 │   │   ├── gaming.nix                   # steam, launchers, sober (host also imports flatpak.nix)
-│   │   ├── power.nix                    # cpu governor, nvtop, s-tui, powertop, lm_sensors
-│   │   ├── gpu-amd.nix                  # amd settings, vulkan
-│   │   ├── gpu-nvidia.nix               # nvidia settings, open kernel, power management
+│   │   ├── power.nix                    # cpu governor, s-tui, powertop, lm_sensors
+│   │   ├── gpu-amd.nix                  # amd settings, vulkan, nvtop (amd build)
+│   │   ├── gpu-nvidia.nix               # nvidia settings, open kernel, power management, nvidia-smi
 │   │   ├── ssh.nix                      # openssh, key-only login
 │   │   ├── tailscale.nix                # joins the tailnet
 │   │   ├── tailscale-exit-node.nix      # advertises as an exit node (host also imports tailscale.nix)
