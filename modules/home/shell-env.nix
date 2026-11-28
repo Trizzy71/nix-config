@@ -14,7 +14,6 @@
     fastfetch # fast system information
     nmap
     eza # ls replacement
-    tmux
     zellij
     ripgrep # grep, but fast
     fd # find, but simpler
@@ -62,6 +61,21 @@
       ff = "fastfetch"; # sys info
       ll = "eza -la --git"; # stands for long list, lists hidden files as well
     };
+    initContent = ''
+      # t <repo>: attach to that repo's tmux session, or start one in ~/repos/<repo>
+      t() { tmux new-session -A -s "$1" -c "$HOME/repos/$1"; }
+      compdef '_files -W ~/repos -/' t # tab-completes repo names
+    '';
+  };
+
+  # -TMUX-
+  # one session per repo, see `t` above. detach with ctrl+b d, it keeps running
+  programs.tmux = {
+    enable = true;
+    mouse = true; # scroll and click panes - matters from the phone and zed's terminal
+    escapeTime = 0; # no lag on esc in helix
+    historyLimit = 50000; # scrollback per pane
+    terminal = "screen-256color"; # tmux-256color is missing on macos
   };
 
   # -STARSHIP PROMPT-

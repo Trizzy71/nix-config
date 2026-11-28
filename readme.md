@@ -21,6 +21,7 @@ This repo contains:
 |---|---|---|
 | `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, loving KDE Plasma 6 |
 | `lisa` | NixOS | Taryn's gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
+| `devbox` | NixOS | Always-on Proxmox VM, the one working copy of my repos. SSH in from anything, terminal only |
 | `qtile-node` | NixOS | Tailscale exit node, generic - one config for any number of machines |
 | `macbook` | home-manager | Standalone on aarch64-darwin |
 
@@ -39,6 +40,9 @@ nix-config
 │   │   ├── configuration.nix
 │   │   ├── hardware-configuration.nix
 │   │   └── home.nix
+│   ├── devbox                           # proxmox vm - all my repos live here, terminal only
+│   │   ├── configuration.nix            # no hardware file - nixpkgs' proxmox-image.nix covers disks + boot
+│   │   └── home.nix                     # shell, git, dev, ai
 │   ├── macbook                          # standalone home-manager
 │   │   └── home.nix
 │   └── qtile-node                       # tailscale exit node - generic, installs on any x86_64 UEFI box
@@ -70,7 +74,7 @@ nix-config
 │       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
-│       └── shell-env.nix                # my shell environment - zsh, starship, kitty, helix, cli tools every host uses
+│       └── shell-env.nix                # my shell environment - zsh, starship, kitty, helix, tmux, cli tools every host uses
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
 ├── readme-dev.md                        # cheat-sheet for modules/home/dev.nix
@@ -115,5 +119,18 @@ I chose to use flakes and home-manager. Flakes provide a single foundation for e
 Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-node-1`, `-2`, etc. Rename one with `sudo tailscale set --hostname <name>`.
 
 **Converting an existing install** (with UUIDs, not labels): label the partitions first or it won't boot - `sudo e2label /dev/<root> nixos`, then `nix shell nixpkgs#dosfstools` and `sudo $(which fatlabel) /dev/<efi> boot`, then `nrs`. The previous generation is still in the boot menu if anything goes wrong.
+
+## Setting Up the Devbox
+
+`devbox` isn't installed from the ISO - it's built as a ready-to-boot Proxmox backup file and restored. Cores, memory and bios are in `hosts/devbox/configuration.nix` and only matter at restore time.
+
+1. On `jensen` (the mac can't build linux): `nix build ~/repos/nix-config#nixosConfigurations.devbox.config.system.build.VMA`. The first build compiles Proxmox's patched qemu, so it takes a while.
+2. Copy it to the Proxmox node: `scp result/vzdump-qemu-devbox.vma.zst root@<proxmox>:/var/lib/vz/dump/`
+3. On the node: `qmrestore /var/lib/vz/dump/vzdump-qemu-devbox.vma.zst <vmid> --unique true --storage local-lvm`. **`--unique` matters** - the image has an all-zero MAC address.
+4. Grow the disk (the image is only as big as its contents, it fills the disk on boot): `qm resize <vmid> virtio0 +100G`, then `qm start <vmid>`.
+5. Proxmox console, log in as tristan / `changeme`, `passwd`, then `sudo tailscale up`.
+6. From then on it's an ordinary host: `ssh devbox`, clone this repo to `~/repos/nix-config`, and `nrs` on the box itself. No `--target-host` needed.
+7. Git access: `gh auth login` then `gh auth setup-git`. Don't rely on ssh agent forwarding - long-running tmux sessions keep a stale agent socket after you reconnect.
+8. Back it up: a scheduled Proxmox backup of the VM. One working copy means one copy, so keep pushing branches too.
 
 ## See something I should fix? Module missing? Message me on LinkedIn or open an issue, I'm always learning.
