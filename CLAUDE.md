@@ -26,9 +26,9 @@ lan.nix              # things on the local network - avahi, printing, kdeconnect
 desktop-apps.nix     # gui apps system-wide - kde apps, libreoffice, obs
 flatpak.nix          # flatpak + flathub remote - escape hatch, on jensen + lisa
 gaming.nix           # steam, launchers, gamemode, sober (needs flatpak.nix on the host)
-power.nix            # cpu governor, nvtop, s-tui, powertop, lm_sensors
-gpu-amd.nix          # amd settings, vulkan
-gpu-nvidia.nix       # nvidia settings, open kernel, power management
+power.nix            # cpu governor, s-tui, powertop, lm_sensors
+gpu-amd.nix          # amd settings, vulkan, nvtop (amd build)
+gpu-nvidia.nix       # nvidia settings, open kernel, power management. nvidia-smi, no nvtop (cuda)
 ssh.nix              # sshd, key-only login
 tailscale.nix        # joins the tailnet
 tailscale-exit-node.nix # advertises this machine as an exit node. needs tailscale.nix on the same host
