@@ -19,7 +19,7 @@ Cheat sheet for everything in `modules/home/shell-env.nix` - what each thing is 
 
 ### Multiplexers
 
-- `tmux` - `tmux` to start a session, `Ctrl+b c` new window, `Ctrl+b %`/`"` split panes, `Ctrl+b d` detach, `tmux attach` to get back in.
+- `tmux` - `tmux` to start a session, `Ctrl+b c` new window, `Ctrl+b %`/`"` split panes, `Ctrl+b d` detach, `tmux attach` to get back in. `t <repo>` attaches to that repo's session or starts one in `~/repos/<repo>` (tab-completes), `tmux ls` lists them.
 - `zellij` - `zellij` to start, keybinds show on screen so I don't need to memorize them, `Ctrl+p` pane mode, `Ctrl+t` tab mode, `Ctrl+o d` detach.
 
 ### System info / monitoring

@@ -30,6 +30,11 @@
           specialArgs = { inherit inputs; };
           modules = [ ./hosts/qtile-node/configuration.nix ];
         };
+
+        devbox = nixpkgs.lib.nixosSystem {
+          specialArgs = { inherit inputs; };
+          modules = [ ./hosts/devbox/configuration.nix ];
+        };
       };
 
       # mac - home-manager on its own, no NixOS underneath

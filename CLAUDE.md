@@ -11,6 +11,7 @@ hosts/<host>/configuration.nix  # every module a NixOS machine uses, hostname, h
 hosts/<host>/home.nix           # every modules/home file the user gets
 hosts/jensen         # nvidia desktop
 hosts/lisa           # amd desktop kept minimal - no dev toolchains, no ai, no git.nix
+hosts/devbox         # proxmox vm, the one working copy of my repos. terminal only - proxmox-image.nix from nixpkgs instead of a hardware file
 hosts/qtile-node     # exit node, generic - hardware-generic.nix finds disks by label, no generated hardware file
 hosts/macbook/home.nix # standalone home-manager. would like to modify with nix-darwin as well as nix-homebrew to declaratively manage all packages on machine
 
@@ -39,6 +40,6 @@ ai.nix               # claude-code from unstable
 apps.nix             # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, clipboard tools
 dev.nix              # rust/go/nix/python toolchains, just, direnv
 git.nix              # my username/email, basic settings, gh
-shell-env.nix        # my shell environment - zsh, starship, kitty, helix, and the cli tools every host uses, mac included
+shell-env.nix        # my shell environment - zsh, starship, kitty, helix, tmux + `t <repo>`, and the cli tools every host uses, mac included
 
 readme*.md files are for my personal knowledge, not yours. Please keep them up to date after changes.
