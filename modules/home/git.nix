@@ -1,10 +1,10 @@
-{ pkgs, ... }:
+{ ... }:
 # -GIT-
 # both the program and its configuration
 {
-  home.packages = with pkgs; [
-    gh # github cli - PRs, issues, CI status, separate from git itself
-  ];
+  # github cli - PRs, issues, CI status, separate from git itself.
+  # also makes git push/pull use gh's login, so `gh auth login` is the only setup step
+  programs.gh.enable = true;
 
   programs.delta = {
     enable = true;
