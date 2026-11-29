@@ -53,6 +53,9 @@ nix-config
 │   ├── nixos                            # system-wide - imported by a host's configuration.nix
 │   │   ├── base.nix                     # every NixOS host - boot, network, locale, nix, home-manager, `nrs`, fwupd
 │   │   ├── plasma.nix                   # the desktop (plasma 6) - swap for another desktop and keep the rest
+│   │   ├── niri.nix                     # niri compositor - next to plasma on jensen for now
+│   │   ├── noctalia.nix                 # niri shell - bar, launcher, lock, wallpaper colours (swap with dms.nix)
+│   │   ├── dms.nix                      # niri shell - dankmaterialshell (swap with noctalia.nix)
 │   │   ├── display-manager.nix          # sddm login screen, wayland
 │   │   ├── audio.nix                    # pipewire, rtkit
 │   │   ├── bluetooth.nix                # bluetooth stack
@@ -74,6 +77,10 @@ nix-config
 │       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
+│       ├── niri.nix                     # niri's config.kdl - binds, layout, window rules
+│       ├── noctalia.nix                 # noctalia config + its niri binds, kitty follows its colours
+│       ├── dms.nix                      # dms's niri binds, kitty follows its colours
+│       ├── niri/                        # the actual config files the three above point at
 │       └── shell-env.nix                # my shell environment - zsh, starship, kitty, helix, tmux, cli tools every host uses
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
@@ -132,5 +139,15 @@ Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-nod
 6. From then on it's an ordinary host: `ssh devbox`, clone this repo to `~/repos/nix-config`, and `nrs` on the box itself. No `--target-host` needed.
 7. Git access: `gh auth login` (GitHub.com, HTTPS, web browser). git.nix already points git at gh's login - don't run `gh auth setup-git`, the git config is read-only. Don't rely on ssh agent forwarding either - long-running tmux sessions keep a stale agent socket after you reconnect.
 8. Back it up: a scheduled Proxmox backup of the VM. One working copy means one copy, so keep pushing branches too.
+
+## Niri on Jensen
+
+Niri sits next to Plasma - pick the session in the bottom corner of the SDDM login screen. Plasma stays as the fallback, and the previous generation is in the boot menu if anything goes wrong.
+
+- **Swapping the shell** (noctalia ↔ DMS): change `noctalia.nix` to `dms.nix` in *both* `hosts/jensen/configuration.nix` and `hosts/jensen/home.nix`, then `nrs` and log out/in. Listing both is a build error - they'd fight over `niri/shell.kdl`.
+- **First login**: `Mod+Shift+/` shows every bind. `Mod+T` kitty, `Mod+Space` launcher, `Mod+O` overview, `Mod+Shift+Comma` shell settings.
+- **Wallpaper colours**: drop images in `~/Pictures/Wallpapers` and pick one in the shell's settings. Kitty (so helix and bat too) and niri's borders follow it.
+- **Keeping noctalia changes**: the settings window saves to `~/.local/state/noctalia/settings.toml`. `noctalia config export` shows everything merged - copy what I want into `modules/home/niri/noctalia.toml`, then delete `settings.toml`.
+- **Checking niri config without logging in**: `niri validate -c modules/home/niri/config.kdl`.
 
 ## See something I should fix? Module missing? Message me on LinkedIn or open an issue, I'm always learning.

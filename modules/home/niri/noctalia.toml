@@ -1,0 +1,17 @@
+# noctalia config - everything not here uses noctalia's defaults.
+# full reference: https://docs.noctalia.dev/noctalia/configuration/
+# gui changes land in ~/.local/state/noctalia/settings.toml and win over this file
+
+[shell]
+polkit_agent = true # password prompts for sudo-ish gui stuff - plasma brings its own, niri doesn't
+
+[theme]
+mode = "dark"
+source = "wallpaper" # colours come from the current wallpaper
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["kitty", "niri"] # apps that get the wallpaper colours. list: `noctalia theme --list-templates`
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers" # drop images here, pick one in settings
