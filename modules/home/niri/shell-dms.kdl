@@ -1,0 +1,36 @@
+// dms's part of the niri config - lands at ~/.config/niri/shell.kdl, included at the end of config.kdl
+
+spawn-at-startup "dms" "run"
+
+// dms's wallpaper sits behind the workspaces in the overview
+layer-rule {
+    match namespace="^quickshell$"
+    place-within-backdrop true
+}
+
+binds {
+    Mod+Space hotkey-overlay-title="Launcher" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+D hotkey-overlay-title="Dash" { spawn "dms" "ipc" "call" "dash" "toggle" ""; }
+    Mod+S hotkey-overlay-title="Control center" { spawn "dms" "ipc" "call" "control-center" "toggle"; }
+    Mod+Shift+Comma hotkey-overlay-title="Shell settings" { spawn "dms" "ipc" "call" "settings" "focusOrToggle"; }
+    Mod+X hotkey-overlay-title="Power menu" { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Mod+Y hotkey-overlay-title="Wallpapers" { spawn "dms" "ipc" "call" "dash" "toggle" "wallpaper"; }
+    Mod+Ctrl+N hotkey-overlay-title="Notifications" { spawn "dms" "ipc" "call" "notifications" "toggle"; }
+    Super+Alt+L hotkey-overlay-title="Lock" { spawn "dms" "ipc" "call" "lock" "lock"; }
+
+    // volume shows dms's on-screen display
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "increment" "3"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "decrement" "3"; }
+    XF86AudioMute        allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "dms" "ipc" "call" "audio" "micmute"; }
+    XF86AudioPlay        allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "playPause"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn "dms" "ipc" "call" "mpris" "next"; }
+}
+
+// dms writes these from its settings window - wallpaper colours, layout, monitors, its keybind editor.
+// optional so niri starts before they exist. binds.kdl is last so binds changed in dms win
+include optional=true "~/.config/niri/dms/colors.kdl"
+include optional=true "~/.config/niri/dms/layout.kdl"
+include optional=true "~/.config/niri/dms/outputs.kdl"
+include optional=true "~/.config/niri/dms/binds.kdl"

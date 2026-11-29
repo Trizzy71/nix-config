@@ -19,7 +19,7 @@ This repo contains:
 
 | Host | Type | Notes |
 |---|---|---|
-| `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, loving KDE Plasma 6 |
+| `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, KDE Plasma 6 with niri next to it |
 | `lisa` | NixOS | Taryn's gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
 | `devbox` | NixOS | Always-on Proxmox VM, the one working copy of my repos. SSH in from anything, terminal only |
 | `qtile-node` | NixOS | Tailscale exit node, generic - one config for any number of machines |
@@ -48,11 +48,14 @@ nix-config
 │   └── qtile-node                       # tailscale exit node - generic, installs on any x86_64 UEFI box
 │       ├── configuration.nix
 │       ├── hardware-generic.nix         # hand-written, finds disks by label instead of UUID
-│       └── home.nix                     # shell, git, firefox
+│       └── home.nix                     # shell, git
 ├── modules
 │   ├── nixos                            # system-wide - imported by a host's configuration.nix
 │   │   ├── base.nix                     # every NixOS host - boot, network, locale, nix, home-manager, `nrs`, fwupd
 │   │   ├── plasma.nix                   # the desktop (plasma 6) - swap for another desktop and keep the rest
+│   │   ├── niri.nix                     # niri compositor - next to plasma on jensen for now
+│   │   ├── noctalia.nix                 # niri shell - bar, launcher, lock, wallpaper colours (swap with dms.nix)
+│   │   ├── dms.nix                      # niri shell - dankmaterialshell (swap with noctalia.nix)
 │   │   ├── display-manager.nix          # sddm login screen, wayland
 │   │   ├── audio.nix                    # pipewire, rtkit
 │   │   ├── bluetooth.nix                # bluetooth stack
@@ -71,9 +74,13 @@ nix-config
 │   │   └── user-tristan.nix             # user account + ssh key
 │   └── home                             # per-user - imported by a host's home.nix, also works on the mac
 │       ├── ai.nix                       # claude-code from unstable
-│       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, mpv, bitwarden, clipboard
+│       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
+│       ├── niri.nix                     # niri's config.kdl - binds, layout, window rules
+│       ├── noctalia.nix                 # noctalia config + its niri binds, kitty follows its colours
+│       ├── dms.nix                      # dms's niri binds, kitty follows its colours
+│       ├── niri/                        # the actual config files the three above point at
 │       └── shell-env.nix                # my shell environment - zsh, starship, kitty, helix, tmux, cli tools every host uses
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
@@ -101,7 +108,7 @@ I chose to use flakes and home-manager. Flakes provide a single foundation for e
 1. Start by booting the installer ISO that matches the release, then partition and mount it.
 2. Clone the repo straight to where it'll live permanently — since `/mnt` becomes `/` after reboot, cloning to `/mnt/home/<user>/repos/nix-config` lands it at `~/repos/nix-config` with no extra move later: `mkdir -p /mnt/home/<user>/repos && git clone <repo-url> /mnt/home/<user>/repos/nix-config`.
 3. Run `nixos-generate-config --root /mnt --no-filesystems --show-hardware-config > /mnt/home/<user>/repos/nix-config/hosts/<host>/hardware-configuration.nix`.
-4. Use `blkid` to fill in any placeholder UUIDs (ex. `/mnt/games` (an alternate partition for game storage) on `jensen`)
+4. Use `blkid` to fill in any placeholder UUIDs (ex. `/mnt/3tb-data` (the steam library ssd) on `jensen`)
 5. Run `nixos-install --root /mnt --flake /mnt/home/<user>/repos/nix-config#<host>`.
 6. Reboot and set your password with `passwd`!
 7. The repo was cloned as root during install, so fix ownership before it bites you later: `sudo chown -R <user>:users ~/repos/nix-config`.
@@ -132,5 +139,15 @@ Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-nod
 6. From then on it's an ordinary host: `ssh devbox`, clone this repo to `~/repos/nix-config`, and `nrs` on the box itself. No `--target-host` needed.
 7. Git access: `gh auth login` (GitHub.com, HTTPS, web browser). git.nix already points git at gh's login - don't run `gh auth setup-git`, the git config is read-only. Don't rely on ssh agent forwarding either - long-running tmux sessions keep a stale agent socket after you reconnect.
 8. Back it up: a scheduled Proxmox backup of the VM. One working copy means one copy, so keep pushing branches too.
+
+## Niri on Jensen
+
+Niri sits next to Plasma - pick the session in the bottom corner of the SDDM login screen. Plasma stays as the fallback, and the previous generation is in the boot menu if anything goes wrong.
+
+- **Swapping the shell** (noctalia ↔ DMS): change `noctalia.nix` to `dms.nix` in *both* `hosts/jensen/configuration.nix` and `hosts/jensen/home.nix`, then `nrs` and log out/in. Listing both is a build error - they'd fight over `niri/shell.kdl`.
+- **First login**: `Mod+Shift+/` shows every bind. `Mod+T` kitty, `Mod+Space` launcher, `Mod+O` overview, `Mod+Shift+Comma` shell settings.
+- **Wallpaper colours**: drop images in `~/Pictures/Wallpapers` and pick one in the shell's settings. Kitty (so helix and bat too) and niri's borders follow it.
+- **Keeping noctalia changes**: the settings window saves to `~/.local/state/noctalia/settings.toml`. `noctalia config export` shows everything merged - copy what I want into `modules/home/niri/noctalia.toml`, then delete `settings.toml`.
+- **Checking niri config without logging in**: `niri validate -c modules/home/niri/config.kdl`.
 
 ## See something I should fix? Module missing? Message me on LinkedIn or open an issue, I'm always learning.
