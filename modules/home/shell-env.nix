@@ -14,7 +14,6 @@
     fastfetch # fast system information
     nmap
     eza # ls replacement
-    zellij
     ripgrep # grep, but fast
     fd # find, but simpler
     jq # json on the command line

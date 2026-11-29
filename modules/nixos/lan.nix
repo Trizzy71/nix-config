@@ -12,5 +12,4 @@
   };
 
   programs.kdeconnect.enable = true; # phone cursor control
-  networking.firewall.allowedTCPPorts = [ 5900 ]; # krfb remote desktop control
 }

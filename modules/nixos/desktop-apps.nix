@@ -41,7 +41,6 @@
       ksystemlog # GUI journal reader
 
       # -REMOTE DESKTOP- KDE defaults
-      krfb # share this screen (VNC) - port opened in lan.nix
       krdc # connect to another machine (VNC/RDP) - needs no open port
     ]);
 }

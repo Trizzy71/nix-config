@@ -1,8 +1,14 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 # -GAMING-
 {
-  powerManagement.cpuFreqGovernor = "performance";
+  # sober comes from flathub, so the host needs flatpak.nix too
+  assertions = [
+    {
+      assertion = config.services.flatpak.enable;
+      message = "gaming.nix installs sober from flathub - add flatpak.nix to this host";
+    }
+  ];
 
   programs.steam = {
     enable = true;

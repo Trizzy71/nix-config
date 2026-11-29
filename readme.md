@@ -30,7 +30,7 @@ This repo contains:
 ```
 nix-config
 ├── flake.lock                           # exact version #s and hashes
-├── flake.nix                            # table of contents - inputs, plus one line per machine
+├── flake.nix                            # table of contents - inputs, plus a block per machine
 ├── hosts                                # one folder per machine
 │   ├── jensen                           # gaming + work desktop (NVIDIA), named for the nvidia ceo
 │   │   ├── configuration.nix            # everything on the machine - imports, hostname, stateVersion
@@ -57,12 +57,12 @@ nix-config
 │   │   ├── audio.nix                    # pipewire, rtkit
 │   │   ├── bluetooth.nix                # bluetooth stack
 │   │   ├── fonts.nix                    # font packages
-│   │   ├── lan.nix                      # avahi, printing, kdeconnect, krfb port
+│   │   ├── lan.nix                      # avahi, printing, kdeconnect
 │   │   ├── desktop-apps.nix             # KDE apps, libreoffice, obs, system-wide
 │   │   ├── flatpak.nix                  # flatpak + flathub remote
 │   │   ├── gaming.nix                   # steam, launchers, sober (host also imports flatpak.nix)
 │   │   ├── power.nix                    # cpu governor, s-tui, powertop, lm_sensors
-│   │   ├── gpu-amd.nix                  # amd settings, vulkan, nvtop (amd build)
+│   │   ├── gpu-amd.nix                  # amd settings, nvtop (amd build)
 │   │   ├── gpu-nvidia.nix               # nvidia settings, open kernel, power management, nvidia-smi
 │   │   ├── ssh.nix                      # openssh, key-only login
 │   │   ├── tailscale.nix                # joins the tailnet

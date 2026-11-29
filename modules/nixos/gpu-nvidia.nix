@@ -14,7 +14,6 @@
     open = true; # nvidia open kernel - recommended for turing and newer
     package = config.boot.kernelPackages.nvidiaPackages.stable;
     powerManagement.enable = true; # suspend/resume - fixes black screen waking from sleep
-    nvidiaPersistenced = true; # locks power state while `ALT+TAB`
   };
 
   # gpu monitor: `nvidia-smi` (or `watch nvidia-smi`), it ships with the driver.
