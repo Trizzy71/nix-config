@@ -6,7 +6,7 @@ Rules:
 - claude-code comes from nixpkgs-unstable (ai.nix). other fast-moving packages get the same treatment.
 - the desktop is swappable: plasma.nix is the desktop, display-manager.nix and the rest stay when it changes.
 
-flake.nix            # inputs + one line per host, nothing else
+flake.nix            # inputs + a block per host, nothing else
 hosts/<host>/configuration.nix  # every module a NixOS machine uses, hostname, host-only bits
 hosts/<host>/home.nix           # every modules/home file the user gets
 hosts/jensen         # nvidia desktop
@@ -22,12 +22,12 @@ display-manager.nix  # sddm login screen, wayland. stays when the desktop change
 audio.nix            # pipewire, rtkit
 bluetooth.nix        # bluetooth stack
 fonts.nix            # font packages
-lan.nix              # things on the local network - avahi, printing, kdeconnect, krfb port
+lan.nix              # things on the local network - avahi, printing, kdeconnect
 desktop-apps.nix     # gui apps system-wide - kde apps, libreoffice, obs
 flatpak.nix          # flatpak + flathub remote - escape hatch, on jensen + lisa
 gaming.nix           # steam, launchers, gamemode, sober (needs flatpak.nix on the host)
 power.nix            # cpu governor, s-tui, powertop, lm_sensors
-gpu-amd.nix          # amd settings, vulkan, nvtop (amd build)
+gpu-amd.nix          # amd settings, nvtop (amd build)
 gpu-nvidia.nix       # nvidia settings, open kernel, power management. nvidia-smi, no nvtop (cuda)
 ssh.nix              # sshd, key-only login
 tailscale.nix        # joins the tailnet
