@@ -9,6 +9,8 @@
     ../../modules/nixos/ssh.nix
     ../../modules/nixos/tailscale.nix
     ../../modules/nixos/plasma.nix
+    ../../modules/nixos/niri.nix # trying it next to plasma - pick at login
+    ../../modules/nixos/noctalia.nix # niri's shell - or dms.nix, swap in home.nix too
     ../../modules/nixos/display-manager.nix
     ../../modules/nixos/audio.nix
     ../../modules/nixos/bluetooth.nix

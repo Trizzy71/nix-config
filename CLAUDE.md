@@ -5,6 +5,7 @@ Rules:
 - every package lives in one module, named for what it's for. don't list it twice.
 - claude-code comes from nixpkgs-unstable (ai.nix). other fast-moving packages get the same treatment.
 - the desktop is swappable: plasma.nix is the desktop, display-manager.nix and the rest stay when it changes.
+- niri's shell is swappable the same way: a host lists noctalia.nix or dms.nix (nixos + home), never both.
 
 flake.nix            # inputs + a block per host, nothing else
 hosts/<host>/configuration.nix  # every module a NixOS machine uses, hostname, host-only bits
@@ -18,6 +19,9 @@ hosts/macbook/home.nix # standalone home-manager. would like to modify with nix-
 modules/nixos (system, only in configuration.nix):
 base.nix             # every NixOS host - boot, network, locale, nix, home-manager wiring, nrs alias, lspci/lsusb, fwupd
 plasma.nix           # the desktop - plasma 6. swap for another desktop and keep the rest
+niri.nix             # niri compositor, xwayland-satellite, nvidia vram fix. next to plasma on jensen for now
+noctalia.nix         # niri shell (from unstable) - swap with dms.nix
+dms.nix              # niri shell, dankmaterialshell (from unstable) - swap with noctalia.nix
 display-manager.nix  # sddm login screen, wayland. stays when the desktop changes
 audio.nix            # pipewire, rtkit
 bluetooth.nix        # bluetooth stack
@@ -40,6 +44,9 @@ ai.nix               # claude-code from unstable
 apps.nix             # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, clipboard tools
 dev.nix              # rust/go/nix/python toolchains, just, direnv
 git.nix              # my username/email, basic settings, gh (also git's github login)
+niri.nix             # niri/config.kdl, read-only. includes ~/.config/niri/shell.kdl from the shell module
+noctalia.nix         # niri/shell-noctalia.kdl + niri/noctalia.toml, kitty includes noctalia's colours
+dms.nix              # niri/shell-dms.kdl, kitty includes dms's colours. dms settings stay unmanaged
 shell-env.nix        # my shell environment - zsh, starship, kitty, helix, tmux + `t <repo>`, and the cli tools every host uses, mac included
 
 readme*.md files are for my personal knowledge, not yours. Please keep them up to date after changes.
