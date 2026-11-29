@@ -41,7 +41,7 @@ user-tristan.nix     # user account + ssh key
 
 modules/home (home-manager, only in home.nix, shared with mac):
 ai.nix               # claude-code from unstable
-apps.nix             # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, clipboard tools
+apps.nix             # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, bitwarden, clipboard tools
 dev.nix              # rust/go/nix/python toolchains, just, direnv
 git.nix              # my username/email, basic settings, gh (also git's github login)
 niri.nix             # niri/config.kdl, read-only. includes ~/.config/niri/shell.kdl from the shell module
