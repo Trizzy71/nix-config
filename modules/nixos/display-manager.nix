@@ -8,6 +8,7 @@
     wayland.enable = true;
   };
 
-  # run electron apps native on wayland instead of xwayland
+  # electron apps + spotify run native on wayland instead of xwayland.
+  # nothing to do with sddm - it's here because this file stays when the desktop changes
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 }
