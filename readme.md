@@ -130,7 +130,7 @@ Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-nod
 4. Grow the disk (the image is only as big as its contents, it fills the disk on boot): `qm resize <vmid> virtio0 +100G`, then `qm start <vmid>`.
 5. Proxmox console, log in as tristan / `changeme`, `passwd`, then `sudo tailscale up`.
 6. From then on it's an ordinary host: `ssh devbox`, clone this repo to `~/repos/nix-config`, and `nrs` on the box itself. No `--target-host` needed.
-7. Git access: `gh auth login` then `gh auth setup-git`. Don't rely on ssh agent forwarding - long-running tmux sessions keep a stale agent socket after you reconnect.
+7. Git access: `gh auth login` (GitHub.com, HTTPS, web browser). git.nix already points git at gh's login - don't run `gh auth setup-git`, the git config is read-only. Don't rely on ssh agent forwarding either - long-running tmux sessions keep a stale agent socket after you reconnect.
 8. Back it up: a scheduled Proxmox backup of the VM. One working copy means one copy, so keep pushing branches too.
 
 ## See something I should fix? Module missing? Message me on LinkedIn or open an issue, I'm always learning.

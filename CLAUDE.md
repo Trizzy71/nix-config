@@ -39,7 +39,7 @@ modules/home (home-manager, only in home.nix, shared with mac):
 ai.nix               # claude-code from unstable
 apps.nix             # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, clipboard tools
 dev.nix              # rust/go/nix/python toolchains, just, direnv
-git.nix              # my username/email, basic settings, gh
+git.nix              # my username/email, basic settings, gh (also git's github login)
 shell-env.nix        # my shell environment - zsh, starship, kitty, helix, tmux + `t <repo>`, and the cli tools every host uses, mac included
 
 readme*.md files are for my personal knowledge, not yours. Please keep them up to date after changes.
