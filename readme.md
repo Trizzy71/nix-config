@@ -19,7 +19,7 @@ This repo contains:
 
 | Host | Type | Notes |
 |---|---|---|
-| `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, loving KDE Plasma 6 |
+| `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, KDE Plasma 6 with niri next to it |
 | `lisa` | NixOS | Taryn's gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
 | `devbox` | NixOS | Always-on Proxmox VM, the one working copy of my repos. SSH in from anything, terminal only |
 | `qtile-node` | NixOS | Tailscale exit node, generic - one config for any number of machines |
@@ -48,7 +48,7 @@ nix-config
 │   └── qtile-node                       # tailscale exit node - generic, installs on any x86_64 UEFI box
 │       ├── configuration.nix
 │       ├── hardware-generic.nix         # hand-written, finds disks by label instead of UUID
-│       └── home.nix                     # shell, git, firefox
+│       └── home.nix                     # shell, git
 ├── modules
 │   ├── nixos                            # system-wide - imported by a host's configuration.nix
 │   │   ├── base.nix                     # every NixOS host - boot, network, locale, nix, home-manager, `nrs`, fwupd
@@ -74,7 +74,7 @@ nix-config
 │   │   └── user-tristan.nix             # user account + ssh key
 │   └── home                             # per-user - imported by a host's home.nix, also works on the mac
 │       ├── ai.nix                       # claude-code from unstable
-│       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, mpv, bitwarden, clipboard
+│       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
 │       ├── niri.nix                     # niri's config.kdl - binds, layout, window rules
@@ -108,7 +108,7 @@ I chose to use flakes and home-manager. Flakes provide a single foundation for e
 1. Start by booting the installer ISO that matches the release, then partition and mount it.
 2. Clone the repo straight to where it'll live permanently — since `/mnt` becomes `/` after reboot, cloning to `/mnt/home/<user>/repos/nix-config` lands it at `~/repos/nix-config` with no extra move later: `mkdir -p /mnt/home/<user>/repos && git clone <repo-url> /mnt/home/<user>/repos/nix-config`.
 3. Run `nixos-generate-config --root /mnt --no-filesystems --show-hardware-config > /mnt/home/<user>/repos/nix-config/hosts/<host>/hardware-configuration.nix`.
-4. Use `blkid` to fill in any placeholder UUIDs (ex. `/mnt/games` (an alternate partition for game storage) on `jensen`)
+4. Use `blkid` to fill in any placeholder UUIDs (ex. `/mnt/3tb-data` (the steam library ssd) on `jensen`)
 5. Run `nixos-install --root /mnt --flake /mnt/home/<user>/repos/nix-config#<host>`.
 6. Reboot and set your password with `passwd`!
 7. The repo was cloned as root during install, so fix ownership before it bites you later: `sudo chown -R <user>:users ~/repos/nix-config`.

@@ -10,7 +10,7 @@ in
 {
   programs.dms-shell = {
     enable = true;
-    package = unstable.dms-shell;
+    package = unstable.dux-shell; # unstable renamed dms-shell, binary is still `dms`
     quickshell.package = unstable.quickshell;
 
     # started from shell-dms.kdl instead. the service would also start inside plasma
@@ -22,7 +22,7 @@ in
   };
 
   environment.systemPackages = [
-    unstable.dgop # process list + system monitor widgets
+    unstable.dux-gop # renamed from dgop - process list + system monitor widgets
     unstable.matugen # wallpaper colours
   ];
 }
