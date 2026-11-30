@@ -63,7 +63,7 @@
       "wifiman"
       "zed"
     ];
-    # app store - install by hand: Garageband, iMovie, Speedtest, Steam Link, uBlock Origin Lite
+    # app store - install by hand: Garageband, iMovie, Steam Link, uBlock Origin Lite
   };
 
   # -HOME-MANAGER-
