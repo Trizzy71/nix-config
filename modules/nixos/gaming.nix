@@ -1,14 +1,9 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 # -GAMING-
 {
-  # sober comes from flathub, so the host needs flatpak.nix too
-  assertions = [
-    {
-      assertion = config.services.flatpak.enable;
-      message = "gaming.nix installs sober from flathub - add flatpak.nix to this host";
-    }
-  ];
+  # roblox, from flathub. needs flatpak.nix on the host - without it this option doesn't exist
+  services.flatpak.packages = [ "org.vinegarhq.Sober" ];
 
   programs.steam = {
     enable = true;
@@ -27,25 +22,4 @@
     prismlauncher
     r2modman
   ];
-
-  # needs flatpak.nix on the host - sober installs from the flathub remote it sets up
-  systemd.services.flatpak-sober = {
-    description = "Install the Sober flatpak";
-    wantedBy = [ "multi-user.target" ];
-    wants = [ "network-online.target" ];
-    after = [
-      "network-online.target"
-      "flatpak-flathub-remote.service"
-    ];
-    path = [ pkgs.flatpak ];
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      Restart = "on-failure";
-      RestartSec = 10;
-    };
-    script = ''
-      flatpak install --noninteractive --or-update flathub org.vinegarhq.Sober
-    '';
-  };
 }

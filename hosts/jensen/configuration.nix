@@ -31,8 +31,6 @@
   # user-level config (dotfiles, user packages) lives in home.nix
   home-manager.users.tristan = ./home.nix;
 
-  users.users.tristan.initialPassword = "y"; # im so bad
-
   # not hibernate-capable
   swapDevices = [
     {

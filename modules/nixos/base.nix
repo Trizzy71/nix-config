@@ -21,7 +21,12 @@
   services.fwupd.enable = true; # firmware updates
   zramSwap.enable = true;
 
+  # when memory runs out, kill my hungriest process (a cargo build, a browser) instead of the whole machine locking up.
+  # only my own processes - nix-daemon builds and system services are left alone
+  systemd.oomd.enableUserSlices = true;
+
   programs.zsh.enable = true;
+  programs.command-not-found.enable = false; # needs channels, so it's broken here - nix-index in shell-env.nix replaces it
 
   programs.nix-ld.enable = true; # lets prebuilt linux binaries run without patching
 
@@ -42,6 +47,10 @@
     "nix-command"
     "flakes"
   ];
+
+  # builds run at idle priority so the desktop stays smooth during a rebuild
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
 
   nix.gc = {
     # garbage cleanup unreferenced paths

@@ -16,6 +16,11 @@ layer-rule {
     place-within-backdrop true
 }
 
+// workspaces are see-through, otherwise they cover the wallpaper on the backdrop
+layout {
+    background-color "transparent"
+}
+
 binds {
     Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+D hotkey-overlay-title=null { spawn-sh "noctalia msg panel-toggle launcher"; }

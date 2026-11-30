@@ -1,7 +1,9 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
-# my shell environment - zsh, prompt, terminal, and the cli tools i use everywhere (mac included)
+# my shell environment - zsh, prompt, editor, and the cli tools i use everywhere (mac included).
+# the terminal itself is kitty.nix, only on hosts with a screen
 {
+  imports = [ inputs.nix-index-database.homeModules.nix-index ];
   # -PATH-
   home.sessionPath = [ "$HOME/.local/bin" ];
 
@@ -101,33 +103,8 @@
     };
   };
 
-  # -KITTY TERMINAL-
-  programs.kitty = {
-    enable = true;
-    # kitten themes writes to themes.conf, not managed by nix
-    extraConfig = ''
-      include themes.conf
-      include light-theme.auto.conf
-      include dark-theme.auto.conf
-    '';
-    settings = {
-      font_size = 14;
-      font_family = "JetBrainsMono Nerd Font"; # font family
-      cursor_blink_interval = "0.5"; # cursor blink
-      cursor_shape = "beam"; # cursor shape
-      cursor_trail = 3; # cursor trail shows after moving more than 3 cells
-      cursor_trail_decay = "0.1 0.4"; # how quickly the trail fades
-      scrollback_lines = 10000; # scrollback buffer
-      enable_audio_bell = false; # disable audio
-      enabled_layouts = "tall,stack"; # layout configs
-      tab_bar_style = "separator"; # flat tabs separated by a line, no powerline arrows
-      tab_separator = " ┇"; # character between tabs
-      active_tab_font_style = "bold"; # make the active tab stand out without arrows
-    };
-  };
-
   # -HELIX CONFIGURATION-
-  # named ANSI colors, palette comes from kitty
+  # named ANSI colors, palette comes from whatever terminal I'm in - kitty locally, or the one I ssh in from
   xdg.configFile."helix/themes/kitty-ansi.toml".text = ''
     "comment" = { fg = "gray", modifiers = ["italic"] }
     "keyword" = "magenta"
@@ -167,4 +144,10 @@
 
   # -ZOXIDE-
   programs.zoxide.enable = true; # jump to frecent dirs with z
+
+  # -NIX-INDEX-
+  # type a command I don't have and zsh says which package has it.
+  # `, <command>` runs it once without installing - like nix run, without knowing the package name
+  programs.nix-index.enable = true;
+  programs.nix-index-database.comma.enable = true;
 }
