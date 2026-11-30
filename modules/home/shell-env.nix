@@ -34,6 +34,7 @@
     mtr # traceroute + ping in one
     dnsutils # dig
     watch # rerun a command every few seconds, mac doesn't ship it
+    yazi
   ];
 
   # -SESSION VARIABLES-
