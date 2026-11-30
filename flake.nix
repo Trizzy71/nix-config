@@ -9,11 +9,21 @@
       url = "github:nix-community/home-manager/release-26.05"; # matches the nixpkgs release
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs as the system - saves storage, avoids version conflicts
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest"; # flatpaks listed in nix - latest release, main can break installs
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05"; # the mac's system config - matches the nixpkgs release
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nix-homebrew.url = "github:zhaofengli/nix-homebrew"; # installs homebrew itself on the mac
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database"; # prebuilt "which package has this command" database, updated weekly
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # each configuration.nix lists everything on it
   outputs =
-    { nixpkgs, home-manager, ... }@inputs:
+    { nixpkgs, nix-darwin, ... }@inputs:
     {
       nixosConfigurations = {
         jensen = nixpkgs.lib.nixosSystem {
@@ -37,14 +47,10 @@
         };
       };
 
-      # mac - home-manager on its own, no NixOS underneath
-      homeConfigurations.macbook = home-manager.lib.homeManagerConfiguration {
-        pkgs = import nixpkgs {
-          system = "aarch64-darwin";
-          config.allowUnfree = true;
-        };
-        extraSpecialArgs = { inherit inputs; };
-        modules = [ ./hosts/macbook/home.nix ];
+      # mac - nix-darwin, with home-manager inside it like the nixos hosts
+      darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs; };
+        modules = [ ./hosts/macbook/configuration.nix ];
       };
 
       # `nix fmt` formats every .nix file in the repo

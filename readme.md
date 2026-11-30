@@ -23,7 +23,7 @@ This repo contains:
 | `lisa` | NixOS | Taryn's gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
 | `devbox` | NixOS | Always-on Proxmox VM, the one working copy of my repos. SSH in from anything, terminal only |
 | `qtile-node` | NixOS | Tailscale exit node, generic - one config for any number of machines |
-| `macbook` | home-manager | Standalone on aarch64-darwin |
+| `macbook` | nix-darwin | MacBook Air, homebrew casks declared in nix, home-manager inside |
 
 ## Repo Structure
 
@@ -43,31 +43,32 @@ nix-config
 │   ├── devbox                           # proxmox vm - all my repos live here, terminal only
 │   │   ├── configuration.nix            # no hardware file - nixpkgs' proxmox-image.nix covers disks + boot
 │   │   └── home.nix                     # shell, git, dev, ai
-│   ├── macbook                          # standalone home-manager
-│   │   └── home.nix
+│   ├── macbook                          # nix-darwin
+│   │   ├── configuration.nix            # the system side - homebrew casks, touch id sudo, `drs`
+│   │   └── home.nix                     # shell, git, dev, ai - same modules as linux
 │   └── qtile-node                       # tailscale exit node - generic, installs on any x86_64 UEFI box
 │       ├── configuration.nix
 │       ├── hardware-generic.nix         # hand-written, finds disks by label instead of UUID
 │       └── home.nix                     # shell, git
 ├── modules
 │   ├── nixos                            # system-wide - imported by a host's configuration.nix
-│   │   ├── base.nix                     # every NixOS host - boot, network, locale, nix, home-manager, `nrs`, fwupd
+│   │   ├── base.nix                     # every NixOS host - boot, network, locale, nix, home-manager, `nrs`, fwupd, oomd
 │   │   ├── plasma.nix                   # the desktop (plasma 6) - swap for another desktop and keep the rest
 │   │   ├── niri.nix                     # niri compositor - next to plasma on jensen for now
 │   │   ├── noctalia.nix                 # niri shell - bar, launcher, lock, wallpaper colours (swap with dms.nix)
 │   │   ├── dms.nix                      # niri shell - dankmaterialshell (swap with noctalia.nix)
-│   │   ├── display-manager.nix          # sddm login screen, wayland
+│   │   ├── display-manager.nix          # sddm login screen, wayland - patched for the greeter race that kicked niri back to login
 │   │   ├── audio.nix                    # pipewire, rtkit
 │   │   ├── bluetooth.nix                # bluetooth stack
 │   │   ├── fonts.nix                    # font packages
 │   │   ├── lan.nix                      # avahi, printing, kdeconnect
 │   │   ├── desktop-apps.nix             # KDE apps, libreoffice, obs, system-wide
-│   │   ├── flatpak.nix                  # flatpak + flathub remote
+│   │   ├── flatpak.nix                  # flatpak + flathub, via nix-flatpak - modules list apps in services.flatpak.packages
 │   │   ├── gaming.nix                   # steam, launchers, sober (host also imports flatpak.nix)
 │   │   ├── power.nix                    # cpu governor, s-tui, powertop, lm_sensors
 │   │   ├── gpu-amd.nix                  # amd settings, nvtop (amd build)
 │   │   ├── gpu-nvidia.nix               # nvidia settings, open kernel, power management, nvidia-smi
-│   │   ├── ssh.nix                      # openssh, key-only login
+│   │   ├── ssh.nix                      # openssh, key-only login, kitty's terminfo
 │   │   ├── tailscale.nix                # joins the tailnet
 │   │   ├── tailscale-exit-node.nix      # advertises as an exit node (host also imports tailscale.nix)
 │   │   ├── user-taryn.nix               # user account
@@ -77,15 +78,17 @@ nix-config
 │       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
+│       ├── kitty.nix                    # the terminal - only on hosts with a screen
 │       ├── niri.nix                     # niri's config.kdl - binds, layout, window rules
 │       ├── noctalia.nix                 # noctalia config + its niri binds, kitty follows its colours
 │       ├── dms.nix                      # dms's niri binds, kitty follows its colours
 │       ├── niri/                        # the actual config files the three above point at
-│       └── shell-env.nix                # my shell environment - zsh, starship, kitty, helix, tmux, cli tools every host uses
+│       └── shell-env.nix                # my shell environment - zsh, starship, helix, tmux, nix-index + comma, cli tools every host uses
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
 ├── readme-dev.md                        # cheat-sheet for modules/home/dev.nix
-└── reference.md                         # quick commands and notes
+├── reference.md                         # quick commands and notes
+└── todo.md                              # ideas and fixes I haven't got to yet
 ```
 
 ### How to read it
@@ -101,7 +104,7 @@ Modules never import other modules. Each `configuration.nix` and `home.nix` list
 
 ## Why did I build it this way?
 
-I chose to use flakes and home-manager. Flakes provide a single foundation for each of my hosts and the flake.lock that pins my versions of nixpkgs and home-manager which helps manage all of my machines from a single repo. Home-manager as a NixOS module means that a single `nixos-rebuild switch` on my hosts applies to the system AND the user config in one go. Flaptak being included alongside nix gives you a way to install packages which follow their own update cycle and are not tied to this config. For the Mac specifically, I could have chose to use `nix-darwin` which has much better integration with MacOS allowing you to controll MacOS settings and homebrew casks declaratively. I chose not to do this, it is my only Apple machine. I control all shell and tui packages through nix and all of my GUI apps through a plain `Brewfile` (casks) in `hosts/macbook`, plus the app store. If I ever want homebrew itself to be declarative, that's the point to reconsider nix-darwin.
+I chose to use flakes and home-manager. Flakes provide a single foundation for each of my hosts and the flake.lock that pins my versions of nixpkgs and home-manager which helps manage all of my machines from a single repo. Home-manager as a NixOS module means that a single `nixos-rebuild switch` on my hosts applies to the system AND the user config in one go. Flatpak being included alongside nix gives you a way to install packages which follow their own update cycle and are not tied to this config. The Mac runs `nix-darwin` with home-manager inside it, the same way the NixOS hosts work: one `drs` switches the system and the user. Shell and tui packages come from the same `modules/home` files as linux. GUI apps are homebrew casks listed in `hosts/macbook/configuration.nix`, and `nix-homebrew` installs homebrew itself, so a cask I take off the list gets uninstalled on the next switch. App store apps are still by hand.
 
 ## Setting Up a New Host
 
@@ -109,8 +112,8 @@ I chose to use flakes and home-manager. Flakes provide a single foundation for e
 2. Clone the repo straight to where it'll live permanently — since `/mnt` becomes `/` after reboot, cloning to `/mnt/home/<user>/repos/nix-config` lands it at `~/repos/nix-config` with no extra move later: `mkdir -p /mnt/home/<user>/repos && git clone <repo-url> /mnt/home/<user>/repos/nix-config`.
 3. Run `nixos-generate-config --root /mnt --no-filesystems --show-hardware-config > /mnt/home/<user>/repos/nix-config/hosts/<host>/hardware-configuration.nix`.
 4. Use `blkid` to fill in any placeholder UUIDs (ex. `/mnt/3tb-data` (the steam library ssd) on `jensen`)
-5. Run `nixos-install --root /mnt --flake /mnt/home/<user>/repos/nix-config#<host>`.
-6. Reboot and set your password with `passwd`!
+5. Run `nixos-install --root /mnt --flake /mnt/home/<user>/repos/nix-config#<host>`. It asks for a root password at the end.
+6. Set the user's password before rebooting - no password is in the repo, so without this the login screen won't let them in: `nixos-enter --root /mnt -c 'passwd <user>'`. Then reboot.
 7. The repo was cloned as root during install, so fix ownership before it bites you later: `sudo chown -R <user>:users ~/repos/nix-config`.
 
 ## Adding an Exit Node
@@ -121,7 +124,7 @@ I chose to use flakes and home-manager. Flakes provide a single foundation for e
    `mkfs.fat -F 32 -n boot /dev/<efi>` and `mkfs.ext4 -L nixos /dev/<root>`
 2. `mount /dev/disk/by-label/nixos /mnt && mkdir -p /mnt/boot && mount /dev/disk/by-label/boot /mnt/boot`
 3. Clone the repo as in step 2 above, then `nixos-install --root /mnt --flake /mnt/home/tristan/repos/nix-config#qtile-node`. Skip `nixos-generate-config`.
-4. Reboot, `passwd`, then `sudo tailscale up` and approve the exit node in the tailscale admin console.
+4. Before rebooting, `nixos-enter --root /mnt -c 'passwd tristan'`. Reboot, then `sudo tailscale up` and approve the exit node in the tailscale admin console.
 
 Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-node-1`, `-2`, etc. Rename one with `sudo tailscale set --hostname <name>`.
 
@@ -139,6 +142,14 @@ Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-nod
 6. From then on it's an ordinary host: `ssh devbox`, clone this repo to `~/repos/nix-config`, and `nrs` on the box itself. No `--target-host` needed.
 7. Git access: `gh auth login` (GitHub.com, HTTPS, web browser). git.nix already points git at gh's login - don't run `gh auth setup-git`, the git config is read-only. Don't rely on ssh agent forwarding either - long-running tmux sessions keep a stale agent socket after you reconnect.
 8. Back it up: a scheduled Proxmox backup of the VM. One working copy means one copy, so keep pushing branches too.
+
+## Setting Up the Mac
+
+1. Install nix (the official installer, multi-user), clone this repo to `~/repos/nix-config`.
+2. Before the first switch, check what brew would remove - anything not in `homebrew.casks` gets uninstalled: `brew list --cask` and `brew list --formula`. Add what I want to keep to the list first.
+3. First switch, since `darwin-rebuild` isn't installed yet: `sudo nix run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/repos/nix-config#macbook`
+4. If it stops on files in `/etc` it doesn't recognise (`/etc/zshrc`, `/etc/bashrc`), rename them to `<name>.before-nix-darwin` and run it again.
+5. Open a new terminal. From then on it's `drs`.
 
 ## Niri on Jensen
 
