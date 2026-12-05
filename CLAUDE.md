@@ -48,6 +48,6 @@ kitty.nix            # the terminal - hosts with a screen only (not devbox). nir
 niri.nix             # niri/config.kdl, read-only. includes ~/.config/niri/shell.kdl from the shell module
 noctalia.nix         # niri/shell-noctalia.kdl + niri/noctalia.toml, kitty includes noctalia's colours
 dms.nix              # niri/shell-dms.kdl, kitty includes dms's colours. dms settings stay unmanaged
-shell-env.nix        # my shell environment - zsh, starship, helix, tmux + `t <repo>`, nix-index + comma, and the cli tools every host uses, mac included
+shell-env.nix        # my shell environment - zsh, starship, nvim, tmux + `t <repo>`, nix-index + comma, and the cli tools every host uses, mac included
 
 readme*.md files are for my personal knowledge, not yours. Please keep them up to date after changes.

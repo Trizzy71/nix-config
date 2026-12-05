@@ -12,7 +12,7 @@
     mpv # media player
     bitwarden-desktop # password manager
 
-    # wl-clipboard is what helix and native apps use, xclip is for the few xwayland ones (steam)
+    # wl-clipboard is what nvim and native apps use, xclip is for the few xwayland ones (steam)
     wl-clipboard
     xclip
 

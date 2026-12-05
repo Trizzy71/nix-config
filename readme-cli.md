@@ -15,7 +15,8 @@ Cheat sheet for everything in `modules/home/shell-env.nix` - what each thing is 
 
 ### Editors
 
-- `helix` (`hx`) - the editor. `hx file` to open, `i` for insert mode, `Esc` back to normal, `:w` save, `:q` quit, `:wq` both, space is the leader key for the built-in menu. `vim` is aliased to `hx`.
+- `nvim` - the editor, `vim` is aliased to it. `nvim file` to open, `i` for insert mode, `Esc` back to normal, `:w` save, `:q` quit, `:wq` both.
+- Telescope pickers (leader is `\`): `\ff` find files, `\fg` grep across the project, `\fb` open buffers. Gitsigns marks changed lines in the gutter.
 
 ### Multiplexer
 

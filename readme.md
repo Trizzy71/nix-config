@@ -83,7 +83,7 @@ nix-config
 │       ├── noctalia.nix                 # noctalia config + its niri binds, kitty follows its colours
 │       ├── dms.nix                      # dms's niri binds, kitty follows its colours
 │       ├── niri/                        # the actual config files the three above point at
-│       └── shell-env.nix                # my shell environment - zsh, starship, helix, tmux, nix-index + comma, cli tools every host uses
+│       └── shell-env.nix                # my shell environment - zsh, starship, nvim, tmux, nix-index + comma, cli tools every host uses
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
 ├── readme-dev.md                        # cheat-sheet for modules/home/dev.nix
@@ -156,7 +156,7 @@ Niri sits next to Plasma - pick the session in the bottom corner of the SDDM log
 
 - **Swapping the shell** (noctalia ↔ DMS): change `noctalia.nix` to `dms.nix` in *both* `hosts/jensen/configuration.nix` and `hosts/jensen/home.nix`, then `nrs` and log out/in. Listing both is a build error - they'd fight over `niri/shell.kdl`.
 - **First login**: `Mod+Shift+/` shows every bind. `Mod+T` kitty, `Mod+Space` launcher, `Mod+O` overview, `Mod+Shift+Comma` shell settings.
-- **Wallpaper colours**: drop images in `~/Pictures/Wallpapers` and pick one in the shell's settings. Kitty (so helix and bat too) and niri's borders follow it.
+- **Wallpaper colours**: drop images in `~/Pictures/Wallpapers` and pick one in the shell's settings. Kitty (so nvim and bat too) and niri's borders follow it.
 - **Keeping noctalia changes**: the settings window saves to `~/.local/state/noctalia/settings.toml`. `noctalia config export` shows everything merged - copy what I want into `modules/home/niri/noctalia.toml`, then delete `settings.toml`.
 - **Checking niri config without logging in**: `niri validate -c modules/home/niri/config.kdl`.
 

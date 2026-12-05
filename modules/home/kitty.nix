@@ -2,7 +2,7 @@
 
 # -KITTY-
 # the terminal, on hosts with a screen. hosts I only ssh into skip it -
-# helix and bat take their colours from the kitty I'm connecting from, and ssh.nix gives them kitty's terminfo.
+# nvim and bat take their colours from the kitty I'm connecting from, and ssh.nix gives them kitty's terminfo.
 # noctalia.nix and dms.nix add their colours to this config, so a host with a niri shell lists this too
 {
   programs.kitty = {

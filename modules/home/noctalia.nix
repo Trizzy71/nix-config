@@ -9,6 +9,6 @@
   # to keep a change: `noctalia config export`, copy what I want into noctalia.toml, delete settings.toml
   xdg.configFile."noctalia/config.toml".source = ./niri/noctalia.toml;
 
-  # noctalia writes wallpaper colours here. helix and bat follow kitty, so they change too
+  # noctalia writes wallpaper colours here. nvim and bat follow kitty, so they change too
   programs.kitty.extraConfig = lib.mkAfter "include themes/noctalia.conf";
 }
