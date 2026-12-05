@@ -40,7 +40,7 @@
   # -SESSION VARIABLES-
   # env variables set at shell start
   home.sessionVariables = {
-    EDITOR = "hx"; # default text editor (sub for nano if need)
+    EDITOR = "nvim"; # default text editor (sub for nano if need)
     LANG = "en_US.UTF-8"; # language settings (optional)
   };
 
@@ -58,7 +58,7 @@
     syntaxHighlighting.enable = true; # syntax highlighting
     shellAliases = {
       # aliases for *every* host
-      vim = "hx"; # vim to hx
+      vim = "nvim"; # vim to nvim
       ".." = "cd .."; # parent directory
       ff = "fastfetch"; # sys info
       ll = "eza -la --git"; # stands for long list, lists hidden files as well
@@ -75,7 +75,7 @@
   programs.tmux = {
     enable = true;
     mouse = true; # scroll and click panes - matters from the phone and zed's terminal
-    escapeTime = 0; # no lag on esc in helix
+    escapeTime = 0; # no lag on esc in nvim
     historyLimit = 50000; # scrollback per pane
     terminal = "screen-256color"; # tmux-256color is missing on macos
   };
@@ -104,24 +104,43 @@
     };
   };
 
-  # -HELIX CONFIGURATION-
-  # named ANSI colors, palette comes from whatever terminal I'm in - kitty locally, or the one I ssh in from
-  xdg.configFile."helix/themes/kitty-ansi.toml".text = ''
-    "comment" = { fg = "gray", modifiers = ["italic"] }
-    "keyword" = "magenta"
-    "string" = "green"
-    "function" = "blue"
-    "type" = "yellow"
-    "constant" = "cyan"
-    "constant.numeric" = "cyan"
-    "variable.builtin" = "red"
-    "operator" = "cyan"
-    "ui.selection" = { bg = "blue" }
-  '';
-
-  programs.helix = {
+  # -NEOVIM-
+  # back from helix. no colorscheme - notermguicolors keeps it on the terminal's palette like bat
+  programs.neovim = {
     enable = true;
-    settings.theme = "kitty-ansi";
+    withRuby = false;
+    withPython3 = false;
+
+    plugins = with pkgs.vimPlugins; [
+      telescope-nvim # fuzzy file/grep/buffer pickers
+      telescope-fzf-native-nvim # faster sorting for telescope
+      gitsigns-nvim # git changes in the gutter
+    ];
+
+    extraConfig = ''
+      set number
+      set relativenumber
+      set cursorline
+      set tabstop=2
+      set shiftwidth=2
+      set expandtab
+      set smartindent
+      set hlsearch
+      set incsearch
+      set clipboard=unnamedplus
+      set mouse=a
+      set notermguicolors
+    '';
+
+    initLua = ''
+      require("telescope").setup({})
+      require("telescope").load_extension("fzf")
+      vim.keymap.set("n", "<leader>ff", require("telescope.builtin").find_files)
+      vim.keymap.set("n", "<leader>fg", require("telescope.builtin").live_grep)
+      vim.keymap.set("n", "<leader>fb", require("telescope.builtin").buffers)
+
+      require("gitsigns").setup()
+    '';
   };
 
   # -BAT CONFIGURATION-
