@@ -146,7 +146,7 @@ Every node gets the hostname `qtile-node`; tailscale de-dupes them as `qtile-nod
 ## Setting Up the Mac
 
 1. Install nix (the official installer, multi-user), clone this repo to `~/repos/nix-config`.
-2. First switch, since `darwin-rebuild` isn't installed yet (the official installer leaves flakes off, my config turns them on after this): `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.05#darwin-rebuild -- switch --flake ~/repos/nix-config#macbook`
+2. First switch, since `darwin-rebuild` isn't installed yet (the official installer leaves flakes off, my config turns them on after this): `sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin/nix-darwin-26.11#darwin-rebuild -- switch --flake ~/repos/nix-config#macbook`
 3. If it stops on files in `/etc` it doesn't recognise (`/etc/zshrc`, `/etc/bashrc`), rename them to `<name>.before-nix-darwin` and run it again.
 4. Open a new terminal. From then on it's `drs`.
 

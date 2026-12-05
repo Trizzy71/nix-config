@@ -15,7 +15,7 @@
     with pkgs;
     [
       # -OFFICE-
-      libreoffice-qt6-fresh # office
+      libreoffice-qt # office
 
       # -CREATIVE- KDE defaults
       krita # digital painting
