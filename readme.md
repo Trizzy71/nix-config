@@ -45,7 +45,7 @@ nix-config
 │   │   └── home.nix                     # shell, git, dev, ai
 │   ├── macbook                          # nix-darwin
 │   │   ├── configuration.nix            # the system side - homebrew casks, touch id sudo, `drs`
-│   │   └── home.nix                     # shell, git, dev, ai - same modules as linux
+│   │   └── home.nix                     # shell, git, dev - same modules as linux
 │   └── qtile-node                       # tailscale exit node - generic, installs on any x86_64 UEFI box
 │       ├── configuration.nix
 │       ├── hardware-generic.nix         # hand-written, finds disks by label instead of UUID
@@ -74,7 +74,7 @@ nix-config
 │   │   ├── user-taryn.nix               # user account
 │   │   └── user-tristan.nix             # user account + ssh key
 │   └── home                             # per-user - imported by a host's home.nix, also works on the mac
-│       ├── ai.nix                       # claude-code from unstable
+│       ├── ai.nix                       # claude-code from unstable, links ~/.claude to my private agent-harness
 │       ├── apps.nix                     # gui apps - firefox, obsidian, zed, spotify, discord, signal, telegram, localsend, mpv, bitwarden, clipboard
 │       ├── dev.nix                      # rust/go/nix/python toolchains, just, direnv
 │       ├── git.nix                      # my username/email, basic settings, gh
