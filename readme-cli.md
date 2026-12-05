@@ -68,7 +68,7 @@ Cheat sheet for everything in `modules/home/shell-env.nix` - what each thing is 
 
 ### Misc
 
-- `claude-code` - `claude` in a project directory.
+- `claude-code` - `claude` in a project directory. devbox only.
 - `asciiquarium` - for fun. `asciiquarium`, `Ctrl+c` to stop watching fish swim across the terminal.
 
 ### Proxmox
