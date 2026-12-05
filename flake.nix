@@ -3,15 +3,15 @@
 
   # where packages and tools come from - exact versions are pinned in flake.lock
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05"; # stable release branch
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11"; # stable release branch
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # for the few packages that need to move faster, e.g. claude-code
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05"; # matches the nixpkgs release
+      url = "github:nix-community/home-manager/release-26.11"; # matches the nixpkgs release
       inputs.nixpkgs.follows = "nixpkgs"; # use the same nixpkgs as the system - saves storage, avoids version conflicts
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest"; # flatpaks listed in nix - latest release, main can break installs
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05"; # the mac's system config - matches the nixpkgs release
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11"; # the mac's system config - matches the nixpkgs release
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew"; # installs homebrew itself on the mac

@@ -1,7 +1,7 @@
 { pkgs, inputs, ... }:
 
 # -AI-
-# claude-code from nixpkgs-unstable so it updates faster than the 26.05 release.
+# claude-code from nixpkgs-unstable so it updates faster than the 26.11 release.
 let
   unstable = import inputs.nixpkgs-unstable {
     inherit (pkgs.stdenv.hostPlatform) system;

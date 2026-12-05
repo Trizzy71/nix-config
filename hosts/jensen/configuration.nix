@@ -25,6 +25,9 @@
 
   networking.hostName = "jensen";
 
+  # plasma and niri both claim the default sddm session - pick one. sddm remembers whatever I log into last anyway
+  services.displayManager.defaultSession = "plasma";
+
   # release defined at install - never change
   system.stateVersion = "26.05";
 

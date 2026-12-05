@@ -35,11 +35,11 @@ For a brand new install from scratch (partitioning, hardware-configuration.nix, 
 ## Channel policy
 Quick note (note by `claude-code`) for keeping track of the channels.
 
-`nixpkgs`, `home-manager` and `nix-darwin` are pinned to the **26.05 release branch**:
+`nixpkgs`, `home-manager` and `nix-darwin` are pinned to the **26.11 release branch**:
 
-- `nixpkgs` → `nixos-26.05`
-- `home-manager` → `release-26.05`
-- `nix-darwin` → `nix-darwin-26.05`
+- `nixpkgs` → `nixos-26.11`
+- `home-manager` → `release-26.11`
+- `nix-darwin` → `nix-darwin-26.11`
 
 This is important because home-manager's options only sync up with `nixpkgs` within a release. So they're versioned together on purpose. When you run `nix flake update`, expect backported fixes instead of months of changes. Don't forget to commit `flake.lock` after every update!
 
