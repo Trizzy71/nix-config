@@ -22,7 +22,7 @@ plasma.nix           # the desktop - plasma 6. swap for another desktop and keep
 niri.nix             # niri compositor, xwayland-satellite, nvidia vram fix. next to plasma on jensen for now
 noctalia.nix         # niri shell (from unstable) - swap with dms.nix
 dms.nix              # niri shell, dankmaterialshell (from unstable) - swap with noctalia.nix
-display-manager.nix  # sddm login screen, wayland, patched sddm (greeter vt race, sddm#2129). stays when the desktop changes
+display-manager.nix  # sddm login screen, wayland. stays when the desktop changes
 audio.nix            # pipewire, rtkit
 bluetooth.nix        # bluetooth stack
 fonts.nix            # font packages

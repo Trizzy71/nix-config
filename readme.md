@@ -57,7 +57,7 @@ nix-config
 │   │   ├── niri.nix                     # niri compositor - next to plasma on jensen for now
 │   │   ├── noctalia.nix                 # niri shell - bar, launcher, lock, wallpaper colours (swap with dms.nix)
 │   │   ├── dms.nix                      # niri shell - dankmaterialshell (swap with noctalia.nix)
-│   │   ├── display-manager.nix          # sddm login screen, wayland - patched for the greeter race that kicked niri back to login
+│   │   ├── display-manager.nix          # sddm login screen, wayland
 │   │   ├── audio.nix                    # pipewire, rtkit
 │   │   ├── bluetooth.nix                # bluetooth stack
 │   │   ├── fonts.nix                    # font packages
