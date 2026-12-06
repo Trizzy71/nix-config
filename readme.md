@@ -87,8 +87,7 @@ nix-config
 ├── readme.md                            # you are here
 ├── readme-cli.md                        # cheat-sheet for CLI tools in modules/home/shell-env.nix
 ├── readme-dev.md                        # cheat-sheet for modules/home/dev.nix
-├── reference.md                         # quick commands and notes
-└── todo.md                              # ideas and fixes I haven't got to yet
+└── reference.md                         # quick commands and notes
 ```
 
 ### How to read it
