@@ -1,6 +1,26 @@
 ## CLI Tools
+*Maintained by Claude*
 
-Cheat sheet for everything in `modules/home/shell-env.nix` - what each thing is and the commands I'll actually forget.
+Cheat sheet for running this repo, then everything in `modules/home/shell-env.nix` - what each thing is and the commands I'll forget.
+
+### Nix
+
+- `nrs` rebuilds a NixOS host - defined once in `modules/nixos/base.nix`. No `#host` needed, `nixos-rebuild` picks the flake host matching the hostname. Long form: `sudo nixos-rebuild switch --flake ~/repos/nix-config#jensen`
+- `drs` rebuilds the macbook, in `hosts/macbook/configuration.nix`. Long form: `sudo darwin-rebuild switch --flake ~/repos/nix-config#macbook`
+- `switch` can be swapped for `boot` if there are huge changes.
+- `nix run nixpkgs#package-name` tests a package without installing it.
+- `nix fmt` formats every .nix file in the repo.
+- Mac apps are `homebrew.casks` in `hosts/macbook/configuration.nix` - add or remove one there and switch. Casks not on the list get uninstalled.
+- New machine: clone to `~/repos/nix-config` and switch, no extra steps. A brand new install (partitioning, hardware-configuration.nix) or the Mac's first switch: see `README.md`.
+
+### Channel policy
+
+`nixpkgs`, `home-manager` and `nix-darwin` are pinned to the **26.11 release branch**: `nixos-26.11`, `release-26.11`, `nix-darwin-26.11`.
+
+- home-manager's options only sync up with `nixpkgs` within a release, so they're versioned together on purpose. `nix flake update` brings backported fixes instead of months of changes. Commit `flake.lock` after every update.
+- `nixpkgs-unstable` is the exception, for packages that need to move faster. It's imported where it's used with `let unstable = ...` at the top of the module: `modules/home/ai.nix` (claude-code), `modules/nixos/dms.nix` (dms-shell, quickshell, dgop, matugen), `modules/nixos/noctalia.nix` (noctalia). Copy that pattern if something else needs unstable.
+- Newer claude-code: `nix flake update nixpkgs-unstable`, rebuild, commit `flake.lock`. The model it uses is set by claude-code and the account, not nix.
+- `system.stateVersion` (each `hosts/*/configuration.nix`) and `home.stateVersion` (each `home.nix`) record the release a host was first installed with. Never change them.
 
 ### Navigation
 

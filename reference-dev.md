@@ -1,4 +1,5 @@
 ## Dev Tools
+*Maintained by Claude*
 
 Cheat sheet for the tooling in `modules/home/dev.nix` (per-language toolchains and cross-language tools) - not a tutorial for any of these, just enough to remember what each thing is for and how to actually run it.
 

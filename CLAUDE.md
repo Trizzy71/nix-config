@@ -1,12 +1,11 @@
 # nix-config
 
-Public repo. The tree in `readme.md` has a comment for every file - check it before blind file reads.
+Public repo. The tree in `README.md` has a comment for every file - check it before blind file reads, it's the only thing you are allowed to touch in the README.
 Be as critical as you can about structure and content while working with the flake.
 
 ## Rules
 - modules never import other modules. the host's configuration.nix or home.nix lists every module it uses.
 - every package lives in one module, named for what it's for. don't list it twice.
-- claude-code comes from nixpkgs-unstable (ai.nix, devbox only). other fast-moving packages get the same treatment.
 - the desktop is swappable: plasma.nix is the desktop, display-manager.nix and the rest stay when it changes.
 - niri's shell is swappable the same way: a host lists noctalia.nix or dms.nix (nixos + home), never both.
 
@@ -19,5 +18,5 @@ Be as critical as you can about structure and content while working with the fla
 
 ## Writing
 - Code comments are always in my voice.
-- readme*.md and reference.md are my personal knowledge, not yours. Keep them up to date after changes.
+- README.md is mine, not yours. Notify me when things drift out-of-date.
 - I rebuild with `nrs` (mac: `drs`). You check with `nix fmt` and `nix eval` on the host's drvPath.
