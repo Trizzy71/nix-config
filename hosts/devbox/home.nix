@@ -13,5 +13,7 @@
   home.homeDirectory = "/home/tristan";
   home.stateVersion = "26.05";
 
+  home.sessionVariables.SSL_CERT_FILE = "/etc/ssl/certs/ca-certificates.crt"; # needed for python project
+
   programs.home-manager.enable = true;
 }
