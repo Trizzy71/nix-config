@@ -1,21 +1,14 @@
-## Overview
+## Trizzy71/nix-config
 
-Welcome to my `nix-config` repo! This space is all about my journey into modularization and version control, learning as I go.
+Welcome to my `nix-config`! Designed to be a simple entry into the world of NixOS. Designed to be a simple example to learn the general structure of [`flakes`](https://wiki.nixos.org/wiki/Flakes) and [`home-manager`](https://wiki.nixos.org/wiki/Home_Manager). Plasma/Wayland gaming on AMD and NVIDIA hardware, a VM, example of multi-host exit-nodes, and keeping the same shell environment and declarative nature in MacOS using [`nix-darwin`](https://github.com/nix-darwin/nix-darwin?tab=readme-ov-file#readme)!
 
-### Goals
-
-I'd like to keep things:
-- [x] Version Controlled
-- [x] Modular
-- [ ] Secrets (For API keys and Tailscale access. I will probably use `sops-nix` or `agenix`)
-
-### Hosts Overview
+## Hosts Overview
 
 | Host | Type | Notes |
 |---|---|---|
-| `jensen` | NixOS | My gaming and work desktop, NVIDIA 4070 Ti Super, KDE Plasma 6 with niri next to it |
-| `lisa` | NixOS | Another gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
-| `devbox` | NixOS | Always-on Proxmox VM, the working copy for my repos. SSH in from anything, terminal only |
+| `jensen` | NixOS | NVIDIA gaming desktop, NVIDIA 4070 Ti Super, KDE Plasma 6 with niri next to it |
+| `lisa` | NixOS | AMD gaming desktop, AMD RX 480, KDE Plasma 6, kept minimal |
+| `devbox` | NixOS | Always-on Proxmox VM, the working copy for my repos. Terminal only |
 | `qtile-node` | NixOS | Tailscale exit node, generic - one config for any number of machines |
 | `macbook` | nix-darwin | MacBook Air, homebrew casks declared in nix, home-manager inside |
 
@@ -84,31 +77,18 @@ nix-config
 ├── reference-dev.md                     # cheat-sheet for modules/home/dev.nix
 ```
 
-### How you should read it
-
-1. `flake.nix` - lists the machines. Each one points at a single file.
-2. `hosts/<machine>/configuration.nix` - the whole machine at a glance: every module it uses, plus anything exclusive to a single machine.
-3. `hosts/<machine>/home.nix` - same idea for the user: which `modules/home` files they get.
-4. Any single module is a small, self-contained chunk you can copy into your own config.
-
-`modules/nixos` files only work in a `configuration.nix`, `modules/home` files only work in a `home.nix`. Mixing them up will print "option does not exist".
-
-Modules never import other modules. A machines entire state can be summed up in two files, the `configuration.nix` and `home.nix`. This keeps things flat and easy to read.
-
 ## Why did I build it this way?
 
-NixOS for me started as a weekend AI project. The declarative, reproduceable nature of things is just what I wanted from an operating system. After months of building and tidying, I am confident that my config can be used as a learning tool for others. Using flakes means I can have a single foundation for all of my hosts. Home-manager lets me rebuild system state and user config with a single command. I chose to include Flatpaks as an escape hatch, so that you can install any programs you like without needing to dive into the configuration files. The Mac uses `nix-darwin` with home-manager inside, the same as the NixOS hosts. Tying in `nix-homebrew` means one command switches the system and the user and I can reuse any of my current modules.
+NixOS for me started as a weekend AI project. The declarative, reproducible nature of things is just what I wanted from an operating system. After months of building and tidying, I am confident that my config can be used as a learning tool for others. Using flakes means I can have a single foundation for all of my hosts. Home-manager lets me rebuild system state and user config with a single command. I chose to include Flatpaks as an escape hatch, so that you can install any programs you like without needing to dive into the configuration files. The Mac uses `nix-darwin` with home-manager inside, the same as the NixOS hosts. Tying in `nix-homebrew` means one command switches the system and the user and I can reuse any of my current modules.
 
 ## Setting Up a New Host
-TODO
-
-## Adding an Exit Node
-TODO
-
-## Setting Up the Devbox
-TODO
-
-## Setting Up a Mac
-TODO
+There are quite a few things someone new would have to change, sorta looks like this:
+1. Fork and clone the repo.
+2. Rename the user in the user module, the home.nix module, and git.nix. Replace the SSH keys.
+3. Copy the generated `hardware-configuration.nix` from your NixOS install into your forked repo.
+4. Run `nrs` from the repo path.
 
 ## See something I should fix? Module missing? Message me on LinkedIn or open an issue, I'm always learning.
+
+## Project Status
+I'd like to work on pulling out the personal information and roadblocks to other people using this repo as-is. It's still my daily driver so I am working weekly to get things more and more polished.
