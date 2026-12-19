@@ -1,6 +1,6 @@
 { ... }:
 
-# lisa - user2's gaming desktop, amd rx 480, kde plasma. kept minimal on purpose
+# lisa - second desktop, amd rx 480, kde plasma. kept minimal on purpose
 {
   imports = [
     ./hardware-configuration.nix # generated on install - disks, kernel modules

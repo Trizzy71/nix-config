@@ -1,6 +1,6 @@
 { ... }:
 
-# user2's user environment - shell and everyday apps, no dev toolchains
+# second user's environment - shell and everyday apps, no dev toolchains
 {
   imports = [
     ../../modules/home/shell-env.nix

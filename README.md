@@ -31,7 +31,7 @@ nix-config
 │   │   ├── configuration.nix            # everything on the machine - imports, hostname, stateVersion
 │   │   ├── hardware-configuration.nix   # generated on install - disks, kernel modules
 │   │   └── home.nix                     # user environment - which modules/home files tristan gets
-│   ├── lisa                             # user2's gaming desktop (AMD), kept minimal, named for the amd ceo
+│   ├── lisa                             # second desktop (AMD), kept minimal, named for the amd ceo
 │   │   ├── configuration.nix
 │   │   ├── hardware-configuration.nix
 │   │   └── home.nix
