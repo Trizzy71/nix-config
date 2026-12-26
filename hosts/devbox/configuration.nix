@@ -40,4 +40,7 @@
   # the image ships without a password. this only applies when the user is first created.
   # ssh is key-only so it's just for sudo + the proxmox console - run `passwd` on first login
   users.users.tristan.initialPassword = "changeme";
+
+  # keep my user services running when I'm not logged in - the job scout timer in home.nix needs it
+  users.users.tristan.linger = true;
 }
