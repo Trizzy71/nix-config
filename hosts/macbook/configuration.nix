@@ -62,6 +62,7 @@
       "tailscale-app"
       "wifiman"
       "zed"
+      "nessus"
     ];
     # app store - install by hand: Garageband, iMovie, Steam Link, uBlock Origin Lite
   };
