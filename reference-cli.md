@@ -84,7 +84,7 @@ Cheat sheet for running this repo, then everything in `modules/home/shell-env.ni
 
 ### Prompt (starship)
 
-- Just runs - shows directory and git branch. Nothing to invoke by hand.
+- Just runs - shows user@host, directory and git branch. User turns red as root. Nothing to invoke by hand.
 
 ### Misc
 

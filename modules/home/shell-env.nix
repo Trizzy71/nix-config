@@ -84,7 +84,19 @@
   programs.starship = {
     enable = true;
     settings = {
-      format = "$directory$git_branch$character";
+      format = "$username$hostname$directory$git_branch$character";
+      # user@host on every machine, not just over ssh
+      username = {
+        show_always = true;
+        format = "[$user]($style)@";
+        style_user = "bold cyan";
+        style_root = "bold red";
+      };
+      hostname = {
+        ssh_only = false;
+        format = "[$hostname]($style) ";
+        style = "bold yellow";
+      };
       directory = {
         style = "bold blue";
         repo_root_style = "bold purple";
