@@ -15,6 +15,16 @@
   system.stateVersion = 6;
   system.primaryUser = "tristan"; # homebrew and system settings apply to this user
 
+  # -NETWORK-
+  networking.hostName = "macbook"; # starship and LAN see
+  networking.computerName = "macbook"; # finder and airdrop see
+
+  # block incoming connections and no reply to pings or port scans, firewall + stealth
+  networking.applicationFirewall = {
+    enable = true;
+    enableStealthMode = true;
+  };
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
@@ -64,7 +74,6 @@
       "zed"
       "nessus"
     ];
-    # app store - install by hand: Garageband, iMovie, Steam Link, uBlock Origin Lite
   };
 
   # -HOME-MANAGER-
