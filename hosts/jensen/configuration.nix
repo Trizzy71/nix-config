@@ -19,6 +19,7 @@
     ../../modules/nixos/desktop-apps.nix
     ../../modules/nixos/flatpak.nix
     ../../modules/nixos/gaming.nix
+    ../../modules/nixos/slippi.nix
     ../../modules/nixos/power.nix
     ../../modules/nixos/gpu-nvidia.nix
   ];

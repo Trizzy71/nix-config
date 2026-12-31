@@ -15,6 +15,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-homebrew.url = "github:zhaofengli/nix-homebrew"; # installs homebrew itself on the mac
+    slippi-nix = {
+      url = "github:lytedev/slippi-nix"; # melee online - slippi's official builds, repacked for nixos
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
     nix-index-database = {
       url = "github:nix-community/nix-index-database"; # prebuilt "which package has this command" database, updated weekly
       inputs.nixpkgs.follows = "nixpkgs";

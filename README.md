@@ -53,6 +53,7 @@ nix-config
 │   │   ├── desktop-apps.nix             # KDE apps, libreoffice, obs, system-wide
 │   │   ├── flatpak.nix                  # flatpak + flathub, via nix-flatpak - modules list apps in services.flatpak.packages
 │   │   ├── gaming.nix                   # steam, launchers, sober (host also imports flatpak.nix)
+│   │   ├── slippi.nix                   # melee online - slippi launcher from the slippi-nix flake
 │   │   ├── power.nix                    # cpu governor, s-tui, powertop, lm_sensors
 │   │   ├── gpu-amd.nix                  # amd settings, nvtop (amd build)
 │   │   ├── gpu-nvidia.nix               # nvidia settings, open kernel, power management, nvidia-smi
