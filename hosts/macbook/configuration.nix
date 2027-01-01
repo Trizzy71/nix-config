@@ -61,7 +61,7 @@
 
     # gui apps. cli tools live in nix, not here
     casks = [
-      "balenaetcher"
+      "etcher"
       "bambu-studio"
       "bitwarden"
       "discord"
