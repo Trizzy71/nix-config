@@ -36,6 +36,7 @@
   environment.systemPackages = with pkgs; [
     nano
     wget
+    qbittorrent # not a cask - brew disabled it, fails gatekeeper. bind it to proton's utun in its settings
   ];
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
@@ -68,6 +69,7 @@
       "firefox"
       "iina"
       "obsidian"
+      "protonvpn"
       "spotify"
       "tailscale-app"
       "wifiman"
